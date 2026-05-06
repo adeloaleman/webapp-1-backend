@@ -10,9 +10,9 @@ from .routers import auth
 
 load_dotenv()
 
-app = FastAPI()
-
 Base.metadata.create_all(bind=engine)  # All your SQLAlchemy model classes (e.g., User, Post) should inherit from Base. metadata is a container that holds all the schema (table and column) information for the models you've defined using Base. Then, create_all(bind=engine) tells SQLAlchemy to create all tables defined in Base.metadata, using the connection provided by engine. So, in short, this line inspect all models that inherit from Base and generate and execute CREATE TABLE SQL statements if the tables do not already exist.
+
+app = FastAPI()
 
 app.add_middleware(  # In general, a middleware class is a component that sits between the client and your application logic. It processes the incoming request before it reaches your main application (routes/controllers),
     CORSMiddleware,  # CORSMiddleware is a middleware class that FastAPI uses to wrap your app and process incoming HTTP requests before they reach your routes. This define how to handle cross-origin requests (requests coming from a different origin, like http://localhost:3000 talking to http://localhost:8000). 
