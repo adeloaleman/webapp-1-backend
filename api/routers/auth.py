@@ -68,7 +68,7 @@ async def login_for_access_token(db:db_dependency, form_data:Annotated[OAuth2Pas
         'access_token': create_access_token(id=user.id, username=user.username, name=user.name, expires_delta=timedelta(minutes=20)), 
         'token_type': 'bearer'
     }
-
+ 
 @router.get('/me', response_model=UserResponse)
 async def get_user_me(user:user_dependency):
     return {'id':user['id'], 'username':user['username'], 'name':user.get('name', None)} 
